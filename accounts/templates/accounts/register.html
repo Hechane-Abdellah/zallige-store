@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Zellij Store{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80');">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-4">Create Your Account</h1>
+        <p class="lead mb-4">Join our community of zellij enthusiasts and professionals</p>
+    </div>
+</section>
+
+<!-- Registration Content -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <h2 class="card-title text-center mb-4">Create Account</h2>
+                        
+                        <!-- User Type Selection -->
+                        <div class="user-type-selection mb-5">
+                            <h5 class="text-center mb-3">I am a:</h5>
+                            <div class="d-flex justify-content-center">
+                                <div class="btn-group" role="group" aria-label="User type selection">
+                                    <input type="radio" class="btn-check" name="user_type" id="retail" autocomplete="off" checked>
+                                    <label class="btn btn-outline-primary" for="retail">Retail Customer</label>
+                                    
+                                    <input type="radio" class="btn-check" name="user_type" id="trade" autocomplete="off">
+                                    <label class="btn btn-outline-primary" for="trade">Trade Professional</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <form method="post" action="{% url 'accounts:register' %}">
+                            {% csrf_token %}
+                            
+                            <!-- Trade Professional Fields (Initially Hidden) -->
+                            <div id="trade-fields" class="d-none">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group mb-4">
+                                            <label for="company_name" class="form-label">Company Name</label>
+                                            <input type="text" class="form-control" id="company_name" name="company_name">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Common Fields -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label for="first_name" class="form-label">First Name *</label>
+                                        <input type="text" class="form-control" id="first_name" name="first_name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label for="last_name" class="form-label">Last Name *</label>
+                                        <input type="text" class="form-control" id="last_name" name="last_name" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label for="username" class="form-label">Username *</label>
+                                        <input type="text" class="form-control" id="username" name="username" required>
+                                        <div class="form-text">Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label for="email" class="form-label">Email Address *</label>
+                                        <input type="email" class="form-control" id="email" name="email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone" name="phone">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label for="password1" class="form-label">Password *</label>
+                                        <input type="password" class="form-control" id="password1" name="password1" required>
+                                        <div class="form-text">
+                                            <ul class="ps-3">
+                                                <li>Your password can't be too similar to your other personal information.</li>
+                                                <li>Your password must contain at least 8 characters.</li>
+                                                <li>Your password can't be a commonly used password.</li>
+                                                <li>Your password can't be entirely numeric.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label for="password2" class="form-label">Password Confirmation *</label>
+                                        <input type="password" class="form-control" id="password2" name="password2" required>
+                                        <div class="form-text">Enter the same password as before, for verification.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms and Conditions</a> and <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a> *
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter" checked>
+                                    <label class="form-check-label" for="newsletter">
+                                        Subscribe to our newsletter for updates and promotions
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Hidden field for trade status -->
+                            <input type="hidden" id="is_trade" name="is_trade" value="false">
+                            
+                            <button type="submit" class="btn btn-primary btn-lg w-100">Create Account</button>
+                        </form>
+                        
+                        <div class="text-center mt-4">
+                            <p>Already have an account? <a href="#">Sign in here</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Terms Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="termsModalLabel">Terms and Conditions</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h6>1. Acceptance of Terms</h6>
+                <p>By accessing or using Zellij Store's services, you agree to be bound by these Terms and Conditions.</p>
+                
+                <h6>2. Account Registration</h6>
+                <p>You must provide accurate and complete information when creating an account. You are responsible for maintaining the confidentiality of your account credentials.</p>
+                
+                <h6>3. Trade Accounts</h6>
+                <p>Trade professionals may be eligible for special pricing and terms. All trade account applications are subject to approval by Zellij Store.</p>
+                
+                <h6>4. Privacy</h6>
+                <p>Your privacy is important to us. Please review our Privacy Policy to understand how we collect, use, and protect your personal information.</p>
+                
+                <h6>5. Changes to Terms</h6>
+                <p>We reserve the right to modify these terms at any time. Continued use of our services constitutes acceptance of the modified terms.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Privacy Modal -->
+<div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="privacyModalLabel">Privacy Policy</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h6>1. Information We Collect</h6>
+                <p>We collect information you provide directly to us, including when you create an account, make a purchase, or contact us for support.</p>
+                
+                <h6>2. How We Use Your Information</h6>
+                <p>We use your information to provide, maintain, and improve our services; to process transactions; and to communicate with you about products, services, and promotions.</p>
+                
+                <h6>3. Information Sharing</h6>
+                <p>We do not sell your personal information to third parties. We may share information with service providers who assist us in operating our website and conducting our business.</p>
+                
+                <h6>4. Data Security</h6>
+                <p>We implement appropriate security measures to protect your personal information. However, no method of transmission over the Internet is 100% secure.</p>
+                
+                <h6>5. Your Choices</h6>
+                <p>You may update your account information and communication preferences at any time by accessing your account settings.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hero-section {
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 100px 0;
+        margin-bottom: 50px;
+        text-align: center;
+    }
+    
+    .user-type-selection .btn {
+        padding: 10px 30px;
+    }
+    
+    .card {
+        border: none;
+        border-radius: 10px;
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        color: var(--dark-text);
+    }
+    
+    .form-control, .form-select {
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        transition: var(--transition);
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 0 0.25rem rgba(230, 126, 34, 0.25);
+    }
+    
+    .form-check-input:checked {
+        background-color: var(--secondary-color);
+        border-color: var(--secondary-color);
+    }
+    
+    .form-text {
+        font-size: 0.85rem;
+        color: #6c757d;
+    }
+    
+    .form-text ul {
+        margin-bottom: 0;
+    }
+    
+    .modal-content {
+        border-radius: 10px;
+    }
+    
+    @media (max-width: 768px) {
+        .user-type-selection .btn-group {
+            flex-direction: column;
+            width: 100%;
+        }
+        
+        .user-type-selection .btn {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Handle user type selection
+        const retailRadio = document.getElementById('retail');
+        const tradeRadio = document.getElementById('trade');
+        const tradeFields = document.getElementById('trade-fields');
+        const isTradeInput = document.getElementById('is_trade');
+        const companyNameInput = document.getElementById('company_name');
+        
+        function updateUserTypeFields() {
+            if (tradeRadio.checked) {
+                tradeFields.classList.remove('d-none');
+                isTradeInput.value = 'true';
+                companyNameInput.setAttribute('required', 'required');
+            } else {
+                tradeFields.classList.add('d-none');
+                isTradeInput.value = 'false';
+                companyNameInput.removeAttribute('required');
+            }
+        }
+        
+        retailRadio.addEventListener('change', updateUserTypeFields);
+        tradeRadio.addEventListener('change', updateUserTypeFields);
+        
+        // Form validation
+        const registerForm = document.querySelector('form');
+        if (registerForm) {
+            registerForm.addEventListener('submit', function(e) {
+                // Basic validation is handled by HTML5 validation
+                // Additional custom validation can be added here
+                
+                // Check if passwords match
+                const password1 = document.getElementById('password1');
+                const password2 = document.getElementById('password2');
+                
+                if (password1.value !== password2.value) {
+                    e.preventDefault();
+                    password2.setCustomValidity('Passwords do not match');
+                    password2.reportValidity();
+                } else {
+                    password2.setCustomValidity('');
+                }
+            });
+        }
+        
+        // Live password validation
+        const password1 = document.getElementById('password1');
+        const password2 = document.getElementById('password2');
+        
+        if (password1 && password2) {
+            password2.addEventListener('input', function() {
+                if (password1.value !== password2.value) {
+                    password2.setCustomValidity('Passwords do not match');
+                } else {
+                    password2.setCustomValidity('');
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

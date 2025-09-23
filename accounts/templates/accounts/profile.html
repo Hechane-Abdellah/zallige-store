@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profile - ZELLIJ STORE{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <!-- En-tête du profil -->
+            <div class="card shadow-lg border-0 mb-4">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <div class="avatar-container mb-3">
+                        <div class="avatar-circle bg-white text-primary">
+                            <i class="fas fa-user fa-2x"></i>
+                        </div>
+                    </div>
+                    <h3 class="mb-1">{{ user.username }}</h3>
+                    <p class="mb-0">{{ user.email }}</p>
+                </div>
+            </div>
+
+            <!-- Informations du profil -->
+            <div class="card shadow-lg border-0 mb-4">
+                <div class="card-header bg-light py-3">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user-circle me-2"></i>
+                        Informations Personnelles
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-muted small">Nom d'utilisateur</label>
+                            <p class="fw-bold">{{ user.username }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-muted small">Email</label>
+                            <p class="fw-bold">{{ user.email }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-muted small">Téléphone</label>
+                            <p class="fw-bold">
+                                {% if user.phone %}
+                                    {{ user.phone }}
+                                {% else %}
+                                    <span class="text-muted">Non renseigné</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-muted small">Date d'inscription</label>
+                            <p class="fw-bold">{{ user.date_joined|date:"d/m/Y" }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistiques -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card text-center border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-primary mb-2">
+                                <i class="fas fa-shopping-bag fa-2x"></i>
+                            </div>
+                            <h4 class="fw-bold">0</h4>
+                            <p class="text-muted small mb-0">Commandes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card text-center border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-success mb-2">
+                                <i class="fas fa-heart fa-2x"></i>
+                            </div>
+                            <h4 class="fw-bold">0</h4>
+                            <p class="text-muted small mb-0">Favoris</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card text-center border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-warning mb-2">
+                                <i class="fas fa-star fa-2x"></i>
+                            </div>
+                            <h4 class="fw-bold">0</h4>
+                            <p class="text-muted small mb-0">Avis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-light py-3">
+                    <h5 class="mb-0">
+                        <i class="fas fa-cog me-2"></i>
+                        Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'accounts:edit_profile' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-edit me-2"></i>
+                            Modifier le Profil
+                        </a>
+                        <a href="{% url 'accounts:change_password' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-lock me-2"></i>
+                            Changer le Mot de Passe
+                        </a>
+                        <form method="post" action="{% url 'accounts:logout' %}" class="d-grid">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger">
+                                <i class="fas fa-sign-out-alt me-2"></i>
+                                Déconnexion
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.avatar-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+.avatar-container {
+    position: relative;
+}
+
+.card {
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.shadow-lg {
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.1) !important;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,473 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Products - Zellij Store{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h1 class="display-5 fw-bold text-center">Notre Collection Zellij</h1>
+                <p class="lead text-center mb-0">Découvrez nos carreaux marocains artisanaux</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="py-4">
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filtres</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Category Filter -->
+                        <div class="filter-group mb-4">
+                            <h6 class="filter-title">Catégories</h6>
+                            <div class="list-group list-group-flush">
+                                <a href="#" class="list-group-item list-group-item-action category-filter active" data-category="all">
+                                    Toutes les catégories
+                                    <span class="badge bg-primary float-end">{{ total_products }}</span>
+                                </a>
+                                {% for category in categories %}
+                                    <a href="#" class="list-group-item list-group-item-action category-filter" data-category="{{ category.slug }}">
+                                        {{ category.name }}
+                                        <span class="badge bg-secondary float-end">{{ category.product_count }}</span>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- Shape Filter -->
+                        <div class="filter-group mb-4">
+                            <h6 class="filter-title">Forme</h6>
+                            <div class="shape-filters">
+                                <div class="form-check">
+                                    <input class="form-check-input shape-filter" type="radio" name="shapeFilter" id="shape-all" value="all" checked>
+                                    <label class="form-check-label" for="shape-all">
+                                        Toutes les formes
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input shape-filter" type="radio" name="shapeFilter" id="shape-square" value="square">
+                                    <label class="form-check-label" for="shape-square">
+                                        Carré
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input shape-filter" type="radio" name="shapeFilter" id="shape-hex" value="hex">
+                                    <label class="form-check-label" for="shape-hex">
+                                        Hexagonal
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input shape-filter" type="radio" name="shapeFilter" id="shape-rectangle" value="rectangle">
+                                    <label class="form-check-label" for="shape-rectangle">
+                                        Rectangulaire
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reset Filters -->
+                        <button class="btn btn-outline-secondary btn-sm w-100" id="reset-filters">
+                            <i class="fas fa-redo me-1"></i>Réinitialiser
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="col-lg-9">
+                <!-- Filter Bar -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <span class="text-muted" id="showing-text">
+                            Affichage de <span id="products-count">{{ products|length }}</span> produits sur {{ total_products }}
+                        </span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <span class="me-2 text-muted">Trier par:</span>
+                        <select class="form-select form-select-sm" id="sort-select" style="width: auto;">
+                            <option value="featured">En vedette</option>
+                            <option value="name_asc">Nom: A à Z</option>
+                            <option value="name_desc">Nom: Z à A</option>
+                            <option value="price_asc">Prix: Croissant</option>
+                            <option value="price_desc">Prix: Décroissant</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Products Container -->
+                <div class="row" id="products-container">
+                    {% for product in products %}
+                    <div class="col-md-6 col-xl-4 mb-4 product-item" 
+                         data-category="{{ product.category.slug }}" 
+                         data-shape="{{ product.shape }}"
+                         data-price="{{ product.price_per_ft }}"
+                         data-name="{{ product.name }}">
+                        <div class="card h-100 product-card shadow-sm">
+                            <div class="position-relative">
+                                <img src="{{ product.image.url }}" class="card-img-top product-image" alt="{{ product.name }}">
+                                {% if not product.in_stock %}
+                                <div class="position-absolute top-0 start-0 m-2">
+                                    <span class="badge bg-danger">Rupture de stock</span>
+                                </div>
+                                {% endif %}
+                                {% if product.is_featured %}
+                                <div class="position-absolute top-0 end-0 m-2">
+                                    <span class="badge bg-warning">En vedette</span>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title">{{ product.name }}</h5>
+                                    <span class="badge bg-primary shape-badge">{{ product.get_shape_display }}</span>
+                                </div>
+                                <p class="card-text flex-grow-1">{{ product.description|truncatewords:15 }}</p>
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div>
+                                            <span class="h5 text-primary">${{ product.price_per_ft }}</span>
+                                            <span class="text-muted">/pi²</span>
+                                        </div>
+                                        {% if product.price_per_tile %}
+                                        <div class="text-end">
+                                            <small class="text-muted">${{ product.price_per_tile }}/carreau</small>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <a href="{% url 'product_detail' product.slug %}" class="btn btn-outline-primary">
+                                            <i class="fas fa-eye me-2"></i>Voir détails
+                                        </a>
+                                        {% if product.in_stock %}
+                                        <button class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                                            <i class="fas fa-shopping-cart me-2"></i>Ajouter au panier
+                                        </button>
+                                        {% else %}
+                                        <button class="btn btn-secondary disabled" disabled>
+                                            Indisponible
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-box-open display-1 text-muted mb-3"></i>
+                        <h3 class="text-muted">Aucun produit trouvé</h3>
+                        <p class="text-muted">Aucun produit n'est disponible pour le moment.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- No Products Message -->
+                <div id="no-products-message" class="text-center py-5" style="display: none;">
+                    <i class="fas fa-search display-1 text-muted mb-3"></i>
+                    <h3 class="text-muted">Aucun produit correspondant</h3>
+                    <p class="text-muted">Aucun produit ne correspond à vos critères de filtrage.</p>
+                    <button class="btn btn-primary" id="reset-filters-btn">
+                        <i class="fas fa-redo me-2"></i>Réinitialiser les filtres
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .category-filter {
+        transition: all 0.3s ease;
+        border-left: 3px solid transparent;
+        cursor: pointer;
+    }
+    
+    .category-filter:hover, .category-filter.active {
+        border-left-color: #3a86ff;
+        background-color: #f8f9fa;
+    }
+    
+    .category-filter.active {
+        font-weight: 600;
+        color: #3a86ff;
+    }
+    
+    .product-card {
+        transition: all 0.3s ease;
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+    }
+    
+    .product-image {
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .product-card:hover .product-image {
+        transform: scale(1.05);
+    }
+    
+    .shape-badge {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+    }
+    
+    .shape-filters .form-check {
+        margin-bottom: 10px;
+        padding-left: 0;
+    }
+    
+    .shape-filters .form-check-input {
+        margin-right: 10px;
+        margin-top: 0.25rem;
+    }
+    
+    .form-check-input:checked {
+        background-color: #3a86ff;
+        border-color: #3a86ff;
+    }
+    
+    #no-products-message {
+        display: none;
+    }
+    
+    .add-to-cart {
+        transition: all 0.3s ease;
+    }
+    
+    .add-to-cart:hover {
+        transform: scale(1.02);
+    }
+    
+    @media (max-width: 768px) {
+        .product-card {
+            margin-bottom: 20px;
+        }
+        
+        .shape-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .shape-filters .form-check {
+            flex: 1;
+            min-width: 120px;
+        }
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Éléments DOM
+    const categoryFilters = document.querySelectorAll('.category-filter');
+    const shapeFilters = document.querySelectorAll('.shape-filter');
+    const productItems = document.querySelectorAll('.product-item');
+    const productsContainer = document.getElementById('products-container');
+    const noProductsMessage = document.getElementById('no-products-message');
+    const showingText = document.getElementById('showing-text');
+    const productsCount = document.getElementById('products-count');
+    const sortSelect = document.getElementById('sort-select');
+    
+    // État des filtres
+    let currentCategory = 'all';
+    let currentShape = 'all';
+    let currentSort = 'featured';
+    
+    // Filtrage par catégorie
+    categoryFilters.forEach(filter => {
+        filter.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Retirer la classe active de tous les filtres
+            categoryFilters.forEach(f => f.classList.remove('active'));
+            
+            // Ajouter la classe active au filtre cliqué
+            this.classList.add('active');
+            
+            // Mettre à jour la catégorie courante
+            currentCategory = this.dataset.category;
+            
+            // Appliquer les filtres
+            applyFilters();
+        });
+    });
+    
+    // Filtrage par forme
+    shapeFilters.forEach(filter => {
+        filter.addEventListener('change', function() {
+            if (this.checked) {
+                currentShape = this.value;
+                applyFilters();
+            }
+        });
+    });
+    
+    // Tri des produits
+    sortSelect.addEventListener('change', function() {
+        currentSort = this.value;
+        sortProducts();
+        updateProductCount();
+    });
+    
+    // Réinitialisation des filtres
+    document.getElementById('reset-filters').addEventListener('click', resetFilters);
+    document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
+    
+    function resetFilters() {
+        // Réinitialiser la catégorie
+        currentCategory = 'all';
+        document.querySelector('[data-category="all"]').classList.add('active');
+        categoryFilters.forEach(f => {
+            if (f.dataset.category !== 'all') f.classList.remove('active');
+        });
+        
+        // Réinitialiser la forme
+        currentShape = 'all';
+        document.getElementById('shape-all').checked = true;
+        
+        // Réinitialiser le tri
+        currentSort = 'featured';
+        sortSelect.value = 'featured';
+        
+        // Afficher tous les produits
+        productItems.forEach(item => {
+            item.style.display = 'block';
+        });
+        
+        // Mettre à jour le compteur
+        updateProductCount();
+        
+        // Cacher le message d'absence de produits
+        noProductsMessage.style.display = 'none';
+    }
+    
+    function applyFilters() {
+        let visibleCount = 0;
+        
+        productItems.forEach(item => {
+            const itemCategory = item.dataset.category;
+            const itemShape = item.dataset.shape;
+            
+            // Vérifier si l'élément correspond aux filtres
+            const categoryMatch = currentCategory === 'all' || itemCategory === currentCategory;
+            const shapeMatch = currentShape === 'all' || itemShape === currentShape;
+            
+            if (categoryMatch && shapeMatch) {
+                item.style.display = 'block';
+                visibleCount++;
+            } else {
+                item.style.display = 'none';
+            }
+        });
+        
+        // Trier les produits visibles
+        sortProducts();
+        
+        // Mettre à jour l'affichage
+        updateProductCount(visibleCount);
+        
+        // Afficher ou cacher le message d'absence de produits
+        if (visibleCount === 0) {
+            noProductsMessage.style.display = 'block';
+            productsContainer.style.display = 'none';
+        } else {
+            noProductsMessage.style.display = 'none';
+            productsContainer.style.display = 'flex';
+        }
+    }
+    
+    function sortProducts() {
+        const visibleItems = Array.from(productItems).filter(item => 
+            item.style.display !== 'none'
+        );
+        
+        visibleItems.sort((a, b) => {
+            switch(currentSort) {
+                case 'name_asc':
+                    return a.dataset.name.localeCompare(b.dataset.name);
+                case 'name_desc':
+                    return b.dataset.name.localeCompare(a.dataset.name);
+                case 'price_asc':
+                    return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+                case 'price_desc':
+                    return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+                default: // featured
+                    return 0; // Ordre original
+            }
+        });
+        
+        // Réorganiser les éléments dans le conteneur
+        const container = document.getElementById('products-container');
+        visibleItems.forEach(item => {
+            container.appendChild(item);
+        });
+    }
+    
+    function updateProductCount(count = null) {
+        if (count === null) {
+            count = document.querySelectorAll('.product-item[style*="display: block"]').length;
+        }
+        
+        productsCount.textContent = count;
+    }
+    
+    // Animation d'apparition des produits
+    function animateProducts() {
+        const productCards = document.querySelectorAll('.product-card');
+        
+        productCards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+    }
+    
+    // Initialisation
+    animateProducts();
+    
+    // Gestionnaire d'ajout au panier
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', function() {
+            const productId = this.dataset.productId;
+            
+            // Animation d'ajout au panier
+            this.innerHTML = '<i class="fas fa-check me-2"></i>Ajouté !';
+            this.classList.remove('btn-primary');
+            this.classList.add('btn-success');
+            
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-shopping-cart me-2"></i>Ajouter au panier';
+                this.classList.remove('btn-success');
+                this.classList.add('btn-primary');
+            }, 2000);
+            
+            // Ici, vous ajouterez la logique d'ajout au panier
+            console.log('Produit ajouté au panier:', productId);
+        });
+    });
+});
+</script>
+{% endblock %}

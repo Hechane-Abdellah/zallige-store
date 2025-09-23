@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Zellige Store{% endblock %}
+
+{% block content %}
+
+
+<div class="container">
+    <!-- Featured Products -->
+    <section class="mb-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">Featured Products</h2>
+                <p class="text-muted">Our most popular and beautiful designs</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for product in featured_products %}
+            <div class="col-md-3 mb-4">
+                <div class="card product-card h-100 shadow-sm">
+                    <div class="position-relative">
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 250px; object-fit: cover;">
+                        {% if not product.in_stock %}
+                        <span class="position-absolute top-0 end-0 badge bg-danger m-2">Out of Stock</span>
+                        {% endif %}
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-muted small">{{ product.description|truncatewords:15 }}</p>
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="h5 text-primary mb-0">${{ product.price_per_ft }}/ft²</span>
+                                <span class="badge bg-info">{{ product.shape|title }}</span>
+                            </div>
+                            <a href="{% url 'product_detail' product.slug %}" class="btn btn-primary w-100">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <div class="alert alert-info">
+                    <p class="mb-0">No featured products available at the moment.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{% url 'product_list' %}" class="btn btn-outline-primary btn-lg">
+                View All Products
+            </a>
+        </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="mb-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">New Arrivals</h2>
+                <p class="text-muted">Check out our latest additions</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for product in new_products %}
+            <div class="col-md-3 mb-4">
+                <div class="card product-card h-100 shadow-sm">
+                    <div class="position-relative">
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                        <span class="position-absolute top-0 start-0 badge bg-success m-2">New</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title">{{ product.name }}</h6>
+                        <div class="mt-auto">
+                            <span class="h6 text-primary">${{ product.price_per_ft }}/ft²</span>
+                            <a href="{% url 'product_detail' product.slug %}" class="btn btn-sm btn-outline-primary w-100 mt-2">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">No new products available.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="mb-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">Shop by Category</h2>
+                <p class="text-muted">Explore our diverse collection</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for category in categories %}
+            <div class="col-md-4 mb-4">
+                <div class="card category-card h-100 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="category-icon mb-3">
+                            <i class="fas fa-tile fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="card-title">{{ category.name }}</h4>
+                        <p class="text-muted">{{ category.product_set.count }} products</p>
+                        <a href="{% url 'product_list' %}?category={{ category.slug }}" class="btn btn-outline-primary">
+                            Browse Category
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <div class="alert alert-warning">
+                    <p class="mb-0">No categories available yet.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="mb-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold">Why Choose Zellige Store?</h2>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-3 text-center mb-4">
+                <div class="feature-card p-4 h-100">
+                    <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                    <h5>Premium Quality</h5>
+                    <p class="text-muted">Handcrafted tiles with superior materials and traditional techniques</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="feature-card p-4 h-100">
+                    <i class="fas fa-truck-fast fa-3x text-primary mb-3"></i>
+                    <h5>Fast Shipping</h5>
+                    <p class="text-muted">Quick nationwide delivery with careful packaging</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="feature-card p-4 h-100">
+                    <i class="fas fa-headset fa-3x text-info mb-3"></i>
+                    <h5>Expert Support</h5>
+                    <p class="text-muted">Professional guidance for your tile selection and installation</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="feature-card p-4 h-100">
+                    <i class="fas fa-shield-alt fa-3x text-warning mb-3"></i>
+                    <h5>Quality Guarantee</h5>
+                    <p class="text-muted">Comprehensive warranty on all our products</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="bg-light py-5 rounded mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <h3 class="mb-3">Stay Updated</h3>
+                <p class="text-muted mb-4">Subscribe to our newsletter for new products and exclusive offers</p>
+                <form class="row g-2 justify-content-center">
+                    <div class="col-md-6">
+                        <input type="email" class="form-control form-control-lg" placeholder="Enter your email">
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Subscribe</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+.hero-section {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+}
+
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 15px;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.category-card {
+    transition: transform 0.3s ease;
+    border: none;
+    border-radius: 15px;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+}
+
+.feature-card {
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+}
+
+.category-icon {
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-icon {
+    transform: scale(1.1);
+}
+</style>
+{% endblock %}
