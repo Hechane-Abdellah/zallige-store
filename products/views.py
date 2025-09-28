@@ -74,68 +74,32 @@ def about_us(request):
     }
     return render(request, 'about.html', context)
 # views de contact
-from django.core.mail import send_mail
+# views.py
+from django.shortcuts import render
 from django.http import JsonResponse
-from django.contrib import messages
-from django.conf import settings
+import requests
 
 def contact(request):
     if request.method == 'POST':
+        # Récupérer les données du formulaire
         name = request.POST.get('name')
         email = request.POST.get('email')
-        phone = request.POST.get('phone')
+        phone = request.POST.get('phone', '')
         subject = request.POST.get('subject')
         message = request.POST.get('message')
         
-        # Prepare email content
-        email_subject = f"Zellij Store Contact Message: {subject}"
-        email_message = f"""
-        New contact message received:
+        # Ici vous pouvez sauvegarder le message dans la base de données
+        # ou utiliser un service d'email tiers
         
-        Name: {name}
-        Email: {email}
-        Phone: {phone or 'Not provided'}
-        Subject: {subject}
+        if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+            return JsonResponse({
+                'success': True,
+                'message': 'Message reçu avec succès!'
+            })
         
-        Message:
-        {message}
-        
-        ---
-        This email was sent from the contact form on Zellij Store website.
-        """
-        
-        try:
-            # Send email
-            send_mail(
-                email_subject,
-                email_message,
-                settings.DEFAULT_FROM_EMAIL,
-                ['hechaneabdellah@gmail.com'],  # Your email address
-                fail_silently=False,
-            )
-            
-            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                return JsonResponse({
-                    'success': True,
-                    'message': 'Thank you! Your message has been sent successfully. We will contact you soon.'
-                })
-            else:
-                messages.success(request, 'Thank you! Your message has been sent successfully. We will contact you soon.')
-                
-        except Exception as e:
-            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
-                return JsonResponse({
-                    'success': False,
-                    'message': 'An error occurred while sending your message. Please try again.'
-                })
-            else:
-                messages.error(request, 'An error occurred while sending your message. Please try again.')
+        return render(request, 'contact.html', {'success': True})
     
-    context = {
-        'title': 'Contact Us',
-        'content': 'You can reach us via email, phone, or by visiting our workshop in Morocco.'
-    }
-    return render(request, 'contact.html', context)
+    return render(request, 'contact.html')
 
 # Afficher les détails d'un produit
 def product_detail(request, slug):

@@ -36,7 +36,7 @@ def add_to_cart(request, product_id):
         else:
             price = product.price_per_ft
             final_quantity = quantity
-            unit_display = f"{quantity} sq ft"
+            unit_display = f"{quantity} sq FT²"
         
         order, created = Order.objects.get_or_create(
             user=request.user, 

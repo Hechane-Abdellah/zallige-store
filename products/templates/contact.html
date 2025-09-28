@@ -5,7 +5,7 @@
 
 {% block content %}
 <!-- Hero Section -->
-<section class="hero-section" style="background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1516387938699-a93567ec168e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1771&q=80');">
+<section class="hero-section">
     <div class="container">
         <h1 class="display-4 fw-bold mb-4">Get In Touch</h1>
         <p class="lead mb-4">We'd love to hear from you. Let's start a conversation.</p>
@@ -18,7 +18,7 @@
         <div class="row">
             <div class="col-lg-8 mx-auto">
                 <div class="text-center mb-5">
-                    <h2 class="section-title">Contact Us</h2>
+                    <h2 class="section-title">Contact Zellij Store</h2>
                     <p class="lead">Have questions about our products or need assistance with your order? Reach out to us.</p>
                 </div>
             </div>
@@ -73,7 +73,7 @@
                         <a href="https://wa.me/212705648997?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20your%20Zellij%20products" 
                            target="_blank" 
                            class="btn btn-success w-100 py-3">
-                            <i class="fab fa-whatsapp me-2"></i>Contact via WhatsApp
+                            <i class="fab fa-whatsapp me-2"></i>Contact us via WhatsApp
                         </a>
                     </div>
 
@@ -90,19 +90,16 @@
             <div class="col-lg-8">
                 <div class="contact-form-card">
                     <h3 class="mb-4">Send Us a Message</h3>
-                    <form id="contactForm" method="POST" action="{% url 'contact' %}">
+                    
+                    <!-- Alert Message -->
+                    <div id="form-alert" style="display: none;" class="alert alert-dismissible fade show">
+                        <span id="alert-message"></span>
+                        <button type="button" class="btn-close" onclick="hideAlert()"></button>
+                    </div>
+
+                    <form id="contactForm">
                         {% csrf_token %}
                         
-                        <!-- Success/Error Messages -->
-                        {% if messages %}
-                            {% for message in messages %}
-                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-                                    {{ message }}
-                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                                </div>
-                            {% endfor %}
-                        {% endif %}
-
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group mb-4">
@@ -145,20 +142,19 @@
                             <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
                         </div>
 
-                        <div class="form-group mb-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
-                                <label class="form-check-label" for="newsletter">
-                                    Subscribe to our newsletter for updates and promotions
-                                </label>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary btn-lg">
+                        <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">
                             <span id="submit-text">Send Message</span>
                             <div id="submit-spinner" class="spinner-border spinner-border-sm ms-2" style="display: none;"></div>
                         </button>
                     </form>
+
+                    <!-- Alternative Email -->
+                    <div class="mt-4 text-center">
+                        <p class="text-muted">Or send us a direct email at:</p>
+                        <a href="mailto:hechaneabdellah@gmail.com?subject=Contact%20Zellij%20Store" class="btn btn-outline-primary">
+                            <i class="fas fa-envelope me-2"></i>hechaneabdellah@gmail.com
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -207,7 +203,7 @@
                         </h3>
                         <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                We accept returns within 30 days of purchase for unused items in their original packaging. Custom orders are non-refundable. Please contact us for a return authorization before shipping items back.
+                                We accept returns within 30 days of purchase for unused items in their original packaging. Custom orders are non-refundable. Please contact us for return authorization before shipping items back.
                             </div>
                         </div>
                     </div>
@@ -220,7 +216,7 @@
                         </h3>
                         <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Yes, we provide detailed installation instructions with every order. For complex patterns, we can also recommend experienced installers in your area or provide virtual consultation.
+                                Yes, we provide detailed installation instructions with every order. For complex patterns, we can recommend experienced installers in your area or provide virtual consultation.
                             </div>
                         </div>
                     </div>
@@ -251,235 +247,257 @@
 </section>
 
 <style>
-    .hero-section {
-        background-size: cover;
-        background-position: center;
-        color: white;
-        padding: 100px 0;
-        margin-bottom: 50px;
+:root {
+    --primary-color: #8B4513;
+    --secondary-color: #CD853F;
+    --accent-color: #DAA520;
+    --dark-color: #2F4F4F;
+}
+
+.hero-section {
+    background: linear-gradient(rgba(47, 79, 79, 0.85), rgba(139, 69, 19, 0.85)), url('https://images.unsplash.com/photo-1516387938699-a93567ec168e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1771&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+    margin-bottom: 50px;
+    text-align: center;
+    border-radius: 0 0 30px 30px;
+}
+
+.section-title {
+    position: relative;
+    margin-bottom: 40px;
+    text-align: center;
+    color: var(--dark-color);
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 3px;
+    background-color: var(--accent-color);
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.contact-info-card, .contact-form-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.contact-item {
+    display: flex;
+    margin-bottom: 30px;
+    align-items: flex-start;
+    transition: transform 0.3s ease;
+}
+
+.contact-item:hover {
+    transform: translateX(5px);
+}
+
+.contact-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover .contact-icon {
+    background-color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+.contact-details h5 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.whatsapp-section .btn {
+    background-color: #25D366;
+    border-color: #25D366;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.whatsapp-section .btn:hover {
+    background-color: #128C7E;
+    border-color: #128C7E;
+    transform: translateY(-2px);
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    margin: 0 5px;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-3px);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--dark-color);
+}
+
+.form-control, .form-select {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(139, 69, 19, 0.25);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-color);
+    border-color: var(--dark-color);
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.accordion-button {
+    font-weight: 500;
+    padding: 1rem 1.25rem;
+    border-radius: 8px !important;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: rgba(139, 69, 19, 0.05);
+    color: var(--primary-color);
+}
+
+.accordion-button:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(139, 69, 19, 0.25);
+}
+
+.map-container {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+@media (max-width: 992px) {
+    .contact-item {
+        flex-direction: column;
         text-align: center;
     }
     
-    .contact-info-card {
-        background: white;
-        border-radius: 10px;
-        padding: 30px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        height: 100%;
-    }
-    
-    .contact-form-card {
-        background: white;
-        border-radius: 10px;
-        padding: 30px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    }
-    
-    .contact-item {
-        display: flex;
-        margin-bottom: 30px;
-        align-items: flex-start;
-    }
-    
     .contact-icon {
-        width: 50px;
-        height: 50px;
-        background-color: #3a86ff;
-        color: white;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-right: 15px;
-        flex-shrink: 0;
+        margin-right: 0;
+        margin-bottom: 15px;
     }
     
-    .contact-details h5 {
-        color: #3a86ff;
-        margin-bottom: 5px;
+    .hero-section {
+        padding: 80px 0;
     }
-    
-    .whatsapp-section .btn {
-        background-color: #25D366;
-        border-color: #25D366;
-        font-weight: 600;
-        transition: all 0.3s ease;
-    }
-    
-    .whatsapp-section .btn:hover {
-        background-color: #128C7E;
-        border-color: #128C7E;
-        transform: translateY(-2px);
-    }
-    
-    .social-icons {
-        display: flex;
-        justify-content: center;
-    }
-    
-    .social-link {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        background-color: #3a86ff;
-        color: white;
-        border-radius: 50%;
-        margin: 0 5px;
-        transition: all 0.3s ease;
-    }
-    
-    .social-link:hover {
-        background-color: #ff006e;
-        transform: translateY(-3px);
-    }
-    
-    .form-group {
-        margin-bottom: 1.5rem;
-    }
-    
-    .form-label {
-        font-weight: 500;
-        margin-bottom: 0.5rem;
-        color: #333;
-    }
-    
-    .form-control, .form-select {
-        padding: 12px 15px;
-        border: 1px solid #ddd;
-        border-radius: 5px;
-        transition: all 0.3s ease;
-    }
-    
-    .form-control:focus, .form-select:focus {
-        border-color: #3a86ff;
-        box-shadow: 0 0 0 0.25rem rgba(58, 134, 255, 0.25);
-    }
-    
-    .accordion-button {
-        font-weight: 500;
-        padding: 1rem 1.25rem;
-    }
-    
-    .accordion-button:not(.collapsed) {
-        background-color: rgba(58, 134, 255, 0.05);
-        color: #3a86ff;
-    }
-    
-    .accordion-button:focus {
-        border-color: #3a86ff;
-        box-shadow: 0 0 0 0.25rem rgba(58, 134, 255, 0.25);
-    }
-    
-    .map-container {
-        border-radius: 10px;
-        overflow: hidden;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    }
-    
-    @media (max-width: 992px) {
-        .contact-item {
-            flex-direction: column;
-            text-align: center;
-        }
-        
-        .contact-icon {
-            margin-right: 0;
-            margin-bottom: 15px;
-        }
-    }
+}
 </style>
 {% endblock %}
 
 {% block extra_js %}
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // Form validation and submission
         const contactForm = document.getElementById('contactForm');
-        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const submitBtn = document.getElementById('submit-btn');
         const submitText = document.getElementById('submit-text');
         const submitSpinner = document.getElementById('submit-spinner');
         
-        if (contactForm) {
-            contactForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                
-                // Basic validation
-                const name = document.getElementById('name');
-                const email = document.getElementById('email');
-                const subject = document.getElementById('subject');
-                const message = document.getElementById('message');
-                
-                let isValid = true;
-                
-                if (!name.value.trim()) {
-                    name.classList.add('is-invalid');
-                    isValid = false;
-                } else {
-                    name.classList.remove('is-invalid');
-                }
-                
-                if (!email.value.trim() || !isValidEmail(email.value)) {
-                    email.classList.add('is-invalid');
-                    isValid = false;
-                } else {
-                    email.classList.remove('is-invalid');
-                }
-                
-                if (!subject.value) {
-                    subject.classList.add('is-invalid');
-                    isValid = false;
-                } else {
-                    subject.classList.remove('is-invalid');
-                }
-                
-                if (!message.value.trim()) {
-                    message.classList.add('is-invalid');
-                    isValid = false;
-                } else {
-                    message.classList.remove('is-invalid');
-                }
-                
-                if (isValid) {
-                    // Show loading state
-                    submitText.textContent = 'Sending...';
-                    submitSpinner.style.display = 'inline-block';
-                    submitBtn.disabled = true;
-                    
-                    // Submit form via AJAX
-                    const formData = new FormData(contactForm);
-                    
-                    fetch(contactForm.action, {
-                        method: 'POST',
-                        body: formData,
-                        headers: {
-                            'X-Requested-With': 'XMLHttpRequest',
-                        }
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            // Show success message
-                            showAlert('success', data.message);
-                            contactForm.reset();
-                        } else {
-                            // Show error message
-                            showAlert('danger', data.message || 'An error occurred while sending your message.');
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        showAlert('danger', 'Connection error. Please try again.');
-                    })
-                    .finally(() => {
-                        // Reset button state
-                        submitText.textContent = 'Send Message';
-                        submitSpinner.style.display = 'none';
-                        submitBtn.disabled = false;
-                    });
-                }
-            });
+        function showAlert(message, type = 'success') {
+            const alertDiv = document.getElementById('form-alert');
+            const alertMessage = document.getElementById('alert-message');
+            
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+            alertMessage.textContent = message;
+            alertDiv.style.display = 'block';
+            
+            // Scroll to alert
+            alertDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Auto-hide after 5 seconds for success messages
+            if (type === 'success') {
+                setTimeout(hideAlert, 5000);
+            }
+        }
+        
+        function hideAlert() {
+            document.getElementById('form-alert').style.display = 'none';
         }
         
         function isValidEmail(email) {
@@ -487,23 +505,80 @@
             return re.test(email);
         }
         
-        function showAlert(type, message) {
-            // Remove existing alerts
-            const existingAlerts = document.querySelectorAll('.alert');
-            existingAlerts.forEach(alert => alert.remove());
-            
-            // Create new alert
-            const alertDiv = document.createElement('div');
-            alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
-            alertDiv.innerHTML = `
-                ${message}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            `;
-            
-            // Insert after the form title
-            const formCard = document.querySelector('.contact-form-card');
-            formCard.insertBefore(alertDiv, formCard.querySelector('form'));
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Validation
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value.trim();
+                
+                if (!name || !email || !subject || !message) {
+                    showAlert('Please fill in all required fields.', 'danger');
+                    return;
+                }
+                
+                if (!isValidEmail(email)) {
+                    showAlert('Please enter a valid email address.', 'danger');
+                    return;
+                }
+                
+                // Show loading state
+                submitText.textContent = 'Sending...';
+                submitSpinner.style.display = 'inline-block';
+                submitBtn.disabled = true;
+                
+                try {
+                    // Send data to Django view
+                    const formData = new FormData();
+                    formData.append('name', name);
+                    formData.append('email', email);
+                    formData.append('phone', document.getElementById('phone').value);
+                    formData.append('subject', subject);
+                    formData.append('message', message);
+                    formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+                    
+                    const response = await fetch('{% url "contact" %}', {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        showAlert('✅ Your message has been sent successfully! We will respond as soon as possible.', 'success');
+                        contactForm.reset();
+                    } else {
+                        throw new Error('Server error');
+                    }
+                    
+                } catch (error) {
+                    // If sending fails, offer mailto alternative
+                    showAlert('❌ An error occurred. You can send us an email directly by clicking the button below.', 'warning');
+                } finally {
+                    // Reset button state
+                    submitText.textContent = 'Send Message';
+                    submitSpinner.style.display = 'none';
+                    submitBtn.disabled = false;
+                }
+            });
         }
+        
+        // Animation for contact items
+        const contactItems = document.querySelectorAll('.contact-item');
+        contactItems.forEach((item, index) => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(-20px)';
+            
+            setTimeout(() => {
+                item.style.transition = 'all 0.5s ease';
+                item.style.opacity = '1';
+                item.style.transform = 'translateX(0)';
+            }, index * 100);
+        });
     });
 </script>
 {% endblock %}

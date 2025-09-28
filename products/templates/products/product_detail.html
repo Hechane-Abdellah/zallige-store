@@ -65,7 +65,7 @@
                 </div>
 
                 <div class="product-price mb-4">
-                    <h3 class="text-primary">${{ product.price_per_ft }} <small class="text-muted">per sq ft</small></h3>
+                    <h3 class="text-primary">${{ product.price_per_ft }} <small class="text-muted">per sq FT²</small></h3>
                     {% if product.price_per_tile %}
                     <p class="text-muted">${{ product.price_per_tile }} per tile</p>
                     {% endif %}
@@ -105,7 +105,7 @@
                                     <td>{{ product.tiles_per_box }}</td>
                                 </tr>
                                 <tr>
-                                    <th><i class="fas fa-vector-square me-2"></i>Sq Ft per Box</th>
+                                    <th><i class="fas fa-vector-square me-2"></i>Sq FT² per Box</th>
                                     <td>{{ product.ft_per_box }}</td>
                                 </tr>
                                 <tr>
@@ -145,7 +145,7 @@
                     </form>
                     <div class="mt-2">
                         <small class="text-muted" id="price-calculation">
-                            Total: ${{ product.price_per_ft }} for 1 sq ft
+                            Total: ${{ product.price_per_ft }} for 1 sq FT²
                         </small>
                     </div>
                 </div>
@@ -179,7 +179,7 @@
                             <img src="{{ related_product.image.url }}" class="card-img-top" alt="{{ related_product.name }}" style="height: 200px; object-fit: cover;">
                             <div class="card-body">
                                 <h5 class="card-title">{{ related_product.name|truncatewords:4 }}</h5>
-                                <p class="card-text text-primary">${{ related_product.price_per_ft }}/sq ft</p>
+                                <p class="card-text text-primary">${{ related_product.price_per_ft }}/sq FT²</p>
                                 <a href="{% url 'product_detail' related_product.slug %}" class="btn btn-outline-primary btn-sm">View Details</a>
                             </div>
                         </div>
@@ -310,7 +310,7 @@
         
         if (unit === 'sq_ft') {
             totalPrice = {{ product.price_per_ft }} * quantity;
-            unitText = `for ${quantity} sq ft`;
+            unitText = `for ${quantity} sq FT²`;
         } else if (unit === 'tiles' && {{ product.price_per_tile|default:0 }}) {
             totalPrice = {{ product.price_per_tile }} * quantity;
             unitText = `for ${quantity} tiles`;
