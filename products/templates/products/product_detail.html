@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ product.name }} - Zellij Store{% endblock %}
+{% block title %}{{ product.name }} - Zallige Store{% endblock %}
 
 {% block content %}
 <!-- Messages -->
@@ -319,7 +319,7 @@
             unitText = `for ${quantity} boxes`;
         } else {
             totalPrice = {{ product.price_per_ft }} * quantity;
-            unitText = `for ${quantity} sq ft`;
+            unitText = `for ${quantity} sq FT²`;
         }
         
         document.getElementById('price-calculation').textContent = 

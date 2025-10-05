@@ -4,6 +4,33 @@ from django.db.models import Q
 from django.http import JsonResponse
 from django.template.loader import render_to_string
 from django.db.models import Count
+from django.utils import timezone
+
+def shipping_returns(request):
+    """Shipping and returns policy page"""
+    return render(request, 'politic/shipping_returns.html')
+
+def care_instructions(request):
+    """Care instructions page"""
+    return render(request, 'politic/care_instructions.html')
+
+def faq(request):
+    """FAQ page"""
+    return render(request, 'politic/faq.html')
+
+def privacy_policy(request):
+    """Privacy Policy page"""
+    context = {
+        'current_date': timezone.now(),
+    }
+    return render(request, 'politic/privacy_policy.html', context)
+
+def terms_conditions(request):
+    """Terms and Conditions page"""
+    context = {
+        'current_date': timezone.now(),
+    }
+    return render(request, 'politic/terms_conditions.html', context)
 
 def home(request):
     # Produits en vedette (vous pouvez ajouter un champ "featured" dans le modèle)

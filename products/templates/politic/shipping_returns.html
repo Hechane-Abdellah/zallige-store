@@ -1,0 +1,478 @@
+{% extends 'base.html' %}
+
+{% block title %}Shipping & Returns - Zellige Store{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">Shipping & Returns Policy</h1>
+            <p class="lead text-muted">Clear information about our shipping, delivery, and return procedures</p>
+
+            <!-- Quick Navigation -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#shipping" class="btn btn-outline-primary">Shipping Info</a>
+                        <a href="#delivery" class="btn btn-outline-primary">Delivery</a>
+                        <a href="#weather" class="btn btn-outline-warning">Weather Policy</a>
+                        <a href="#returns" class="btn btn-outline-primary">Returns</a>
+                        <a href="#damaged" class="btn btn-outline-danger">Damaged Items</a>
+                        <a href="#international" class="btn btn-outline-info">International</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Notice -->
+            <div class="alert alert-info mb-4">
+                <h5 class="alert-heading"><i class="fas fa-info-circle"></i> Important Notice</h5>
+                <p class="mb-0">
+                    Due to the fragile nature of our handmade cement tiles, please review our shipping and return policies carefully.
+                    Weather conditions may affect delivery schedules.
+                </p>
+            </div>
+
+            <!-- Shipping Information Section -->
+            <section id="shipping" class="mb-5">
+                <h2 class="h3 mb-4 border-bottom pb-2">🚚 Shipping Information</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-shipping-fast"></i> Processing Times</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>In-Stock Items</strong></td>
+                                                <td>2-3 business days</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Made-to-Order</strong></td>
+                                                <td>4-6 weeks production + shipping</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Samples</strong></td>
+                                                <td>1-2 business days</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Trade Orders</strong></td>
+                                                <td>2-5 business days</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p class="mb-0"><small>Processing time begins after payment confirmation and order verification.</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="fas fa-truck"></i> Shipping Methods</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li><strong>Ground Shipping:</strong> 3-7 business days</li>
+                                    <li><strong>Expedited Shipping:</strong> 2-3 business days</li>
+                                    <li><strong>White Glove Delivery:</strong> Available for large orders</li>
+                                    <li><strong>Local Pickup:</strong> Available at our Fes workshop</li>
+                                </ul>
+                                <p class="mb-0"><small>Shipping costs calculated at checkout based on weight and destination.</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Delivery Information Section -->
+            <section id="delivery" class="mb-5">
+                <h2 class="h3 mb-4 border-bottom pb-2">📦 Delivery & Receiving</h2>
+                
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Delivery Process</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>Standard Delivery</h6>
+                                        <ul>
+                                            <li>Curbside delivery</li>
+                                            <li>Driver assistance available</li>
+                                            <li>Signature required</li>
+                                            <li>Business hours delivery</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>White Glove Service</h6>
+                                        <ul>
+                                            <li>Inside delivery</li>
+                                            <li>Room of choice</li>
+                                            <li>Unpacking available</li>
+                                            <li>Debris removal</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Receiving Instructions</h5>
+                                <ol>
+                                    <li>Inspect packages upon delivery</li>
+                                    <li>Note any visible damage on bill of lading</li>
+                                    <li>Count boxes against packing list</li>
+                                    <li>Store in dry, temperature-controlled area</li>
+                                    <li>Contact us within 48 hours for issues</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning mt-3">
+                    <h6><i class="fas fa-exclamation-triangle"></i> Important Delivery Notes</h6>
+                    <ul class="mb-0">
+                        <li>Driver cannot wait for extensive inspection</li>
+                        <li>Refused shipments incur return shipping and restocking fees</li>
+                        <li>Delivery appointments available for large orders</li>
+                        <li>Not responsible for packages left without signature</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Weather Policy Section -->
+            <section id="weather" class="mb-5">
+                <h2 class="h3 mb-4 border-bottom pb-2">🌤️ Weather Policy</h2>
+                
+                <div class="alert alert-warning">
+                    <h5 class="alert-heading">Shipping may change according to weather conditions</h5>
+                    <p class="mb-0"><em>Shipping may change according to weather conditions</em></p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">Weather-Related Delays</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Shipping may be delayed during:</strong></p>
+                                <ul>
+                                    <li>Extreme temperatures (below freezing or above 100°F/38°C)</li>
+                                    <li>Snow, ice, or winter storms</li>
+                                    <li>Heavy rain or flooding conditions</li>
+                                    <li>High winds or severe weather warnings</li>
+                                    <li>Natural disasters</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">Our Weather Protocol</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>During adverse weather, we will:</strong></p>
+                                <ul>
+                                    <li>Notify you of potential delays</li>
+                                    <li>Hold shipments in climate-controlled storage</li>
+                                    <li>Reschedule delivery for safe conditions</li>
+                                    <li>Provide updated tracking information</li>
+                                    <li>Offer storage solutions if needed</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-3">
+                    <h6><i class="fas fa-cloud-sun"></i> Weather Hold Requests</h6>
+                    <p class="mb-0">
+                        You may request to delay shipping due to local weather concerns. Contact us before your order ships 
+                        to arrange a weather hold at no additional charge.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Returns Section -->
+            <section id="returns" class="mb-5">
+                <h2 class="h3 mb-4 border-bottom pb-2">🔄 Return Policy</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card border-success h-100">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">Eligible for Return</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li><strong>Unopened boxes</strong> in original packaging</li>
+                                    <li><strong>Standard stock items</strong> (not custom)</li>
+                                    <li><strong>Within 30 days</strong> of delivery</li>
+                                    <li><strong>With original receipt</strong> or order confirmation</li>
+                                    <li><strong>Return authorization</strong> obtained in advance</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-danger h-100">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0">Not Eligible for Return</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li><strong>Custom or made-to-order</strong> items</li>
+                                    <li><strong>Opened boxes</strong> or broken seals</li>
+                                    <li><strong>Special orders</strong> or closeouts</li>
+                                    <li><strong>Samples</strong> and trial products</li>
+                                    <li><strong>Installation supplies</strong> (adhesive, grout)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <h5>Return Process & Fees</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Return Type</th>
+                                        <th>Timeframe</th>
+                                        <th>Restocking Fee</th>
+                                        <th>Shipping Cost</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Unopened boxes</td>
+                                        <td>30 days</td>
+                                        <td>20%</td>
+                                        <td>Customer pays</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Incorrect item shipped</td>
+                                        <td>14 days</td>
+                                        <td>0%</td>
+                                        <td>We pay</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Defective products</td>
+                                        <td>30 days</td>
+                                        <td>0%</td>
+                                        <td>We pay</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Damaged Items Section -->
+            <section id="damaged" class="mb-5">
+                <h2 class="h3 mb-4 border-bottom pb-2">🚨 Damaged or Defective Items</h2>
+                
+                <div class="alert alert-danger">
+                    <h6><i class="fas fa-exclamation-triangle"></i> Immediate Action Required</h6>
+                    <p class="mb-0">Report damaged items within 48 hours of delivery for prompt resolution.</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Steps for Damaged Items</h5>
+                                <ol>
+                                    <li><strong>Inspect upon delivery</strong> - before signing</li>
+                                    <li><strong>Note damage</strong> on delivery receipt</li>
+                                    <li><strong>Take photos</strong> of damage and packaging</li>
+                                    <li><strong>Contact us within 48 hours</strong></li>
+                                    <li><strong>Do not install</strong> damaged tiles</li>
+                                    <li><strong>Keep all packaging</strong> for inspection</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Damage Claim Process</h5>
+                                <ul>
+                                    <li>Email photos to <strong>claims@zelligestore.com</strong></li>
+                                    <li>Include order number and photos</li>
+                                    <li>We ship replacements immediately</li>
+                                    <li>Return shipping arranged by us</li>
+                                    <li>Resolution within 3-5 business days</li>
+                                </ul>
+                                <p class="mb-0"><small>Minor chips (under 1/4") on edges are considered normal and typically hidden by grout.</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- International Shipping Section -->
+            <section id="international" class="mb-5">
+                <h2 class="h3 mb-4 border-bottom pb-2">🌍 International Shipping</h2>
+                
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Countries We Ship To</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <ul>
+                                            <li>United States</li>
+                                            <li>Canada</li>
+                                            <li>Mexico</li>
+                                            <li>United Kingdom</li>
+                                            <li>European Union</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <ul>
+                                            <li>United Arab Emirates</li>
+                                            <li>Australia</li>
+                                            <li>Singapore</li>
+                                            <li>Japan</li>
+                                            <li>Select other countries</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="mb-0"><small>Contact us for shipping to countries not listed.</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>International Considerations</h5>
+                                <ul>
+                                    <li>Customs duties and taxes extra</li>
+                                    <li>Longer transit times</li>
+                                    <li>Additional documentation required</li>
+                                    <li>Special packaging may be needed</li>
+                                    <li>Contact for shipping quotes</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cancellation Policy -->
+            <section class="mb-5">
+                <h2 class="h3 mb-4 border-bottom pb-2">❌ Order Cancellations</h2>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Order Status</th>
+                                        <th>Cancellation Policy</th>
+                                        <th>Fee</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Before processing</td>
+                                        <td>Full refund</td>
+                                        <td>No fee</td>
+                                    </tr>
+                                    <tr>
+                                        <td>During processing</td>
+                                        <td>50% refund</td>
+                                        <td>50% cancellation fee</td>
+                                    </tr>
+                                    <tr>
+                                        <td>After shipping</td>
+                                        <td>No cancellation - follow return policy</td>
+                                        <td>Return fees apply</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Custom orders</td>
+                                        <td>Non-cancellable once production starts</td>
+                                        <td>100% fee if cancelled</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Information -->
+            <section class="mb-5">
+                <div class="card bg-light">
+                    <div class="card-body text-center py-4">
+                        <h3 class="mb-3">Need Help with Shipping or Returns?</h3>
+                        <p class="mb-4">Our customer service team is here to assist you</p>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <h6><i class="fas fa-phone text-primary"></i> Phone Support</h6>
+                                <p class="mb-0">1-800-ZELLIGE</p>
+                                <small class="text-muted">Mon-Fri, 8AM-6PM EST</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <h6><i class="fas fa-envelope text-primary"></i> Email Support</h6>
+                                <p class="mb-0">shipping@zelligestore.com</p>
+                                <small class="text-muted">Response within 24 hours</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <h6><i class="fas fa-comments text-primary"></i> Live Chat</h6>
+                                <p class="mb-0">Available on website</p>
+                                <small class="text-muted">Mon-Fri, 9AM-5PM EST</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<style>
+.card {
+    transition: transform 0.2s;
+}
+.card:hover {
+    transform: translateY(-2px);
+}
+.table th {
+    border-top: none;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

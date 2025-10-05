@@ -56,6 +56,18 @@ ROOT_URLCONF = 'zellige_store.urls'
 
 import os
 
+
+# Chemin vers le dossier static
+STATIC_URL = '/static/'
+
+# Dossiers supplémentaires pour les fichiers static
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'static'),
+]
+
+# Dossier où collectstatic rassemble les fichiers pour la production
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
 # إعدادات الوسائط (Media)
 MEDIA_URL = '/media/'  # URL للوصول إلى الملفات الوسائط
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media') 

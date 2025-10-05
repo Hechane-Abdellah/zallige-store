@@ -1,0 +1,516 @@
+{% extends 'base.html' %}
+
+{% block title %}FAQ - Frequently Asked Questions - Zellige Store{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">Frequently Asked Questions</h1>
+            <p class="lead text-muted">Find answers to common questions about our products, ordering process, and services.</p>
+
+            <!-- Search FAQ -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <input type="text" class="form-control form-control-lg" id="faqSearch" placeholder="Search FAQs...">
+                        </div>
+                        <div class="col-md-4">
+                            <select class="form-select form-select-lg" id="faqCategory">
+                                <option value="all">All Categories</option>
+                                <option value="products">Products</option>
+                                <option value="ordering">Ordering</option>
+                                <option value="shipping">Shipping</option>
+                                <option value="installation">Installation</option>
+                                <option value="returns">Returns & Warranty</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#products" class="btn btn-outline-primary">Products</a>
+                        <a href="#ordering" class="btn btn-outline-primary">Ordering</a>
+                        <a href="#shipping" class="btn btn-outline-primary">Shipping</a>
+                        <a href="#installation" class="btn btn-outline-primary">Installation</a>
+                        <a href="#returns" class="btn btn-outline-primary">Returns</a>
+                        <a href="#weather" class="btn btn-outline-warning">Weather Info</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <section id="products" class="mb-5">
+                <h2 class="h3 mb-4 border-bottom pb-2">📦 Products</h2>
+                
+                <div class="accordion" id="productsAccordion">
+                    <!-- Question 1 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#product1">
+                                What makes cement tiles different from ceramic or porcelain tiles?
+                            </button>
+                        </h3>
+                        <div id="product1" class="accordion-collapse collapse show" data-bs-parent="#productsAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Cement tiles are unique because they are:</strong></p>
+                                <ul>
+                                    <li><strong>Handmade:</strong> Each tile is individually crafted</li>
+                                    <li><strong>Natural Materials:</strong> Made from cement, sand, and natural pigments</li>
+                                    <li><strong>Through-body Color:</strong> Patterns go all the way through the tile</li>
+                                    <li><strong>Aging Beauty:</strong> Develop a beautiful patina over time</li>
+                                    <li><strong>Eco-friendly:</strong> Made from natural, sustainable materials</li>
+                                </ul>
+                                <p class="mb-0">Unlike mass-produced ceramic tiles, each cement tile has unique characteristics.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#product2">
+                                Why do colors and patterns vary between tiles?
+                            </button>
+                        </h3>
+                        <div id="product2" class="accordion-collapse collapse" data-bs-parent="#productsAccordion">
+                            <div class="accordion-body">
+                                <div class="alert alert-info">
+                                    <strong>Natural Variation is a Feature</strong><br>
+                                    These variations are what make cement tiles unique and beautiful!
+                                </div>
+                                <p><strong>Variations occur due to:</strong></p>
+                                <ul>
+                                    <li><strong>Handmade Process:</strong> Each tile is individually poured and pressed</li>
+                                    <li><strong>Natural Pigments:</strong> Colors may vary slightly between batches</li>
+                                    <li><strong>Curing Process:</strong> Natural aging affects color development</li>
+                                    <li><strong>Material Settling:</strong> Pigments settle uniquely in each tile</li>
+                                </ul>
+                                <p class="mb-0">We recommend ordering all tiles for a project at once and mixing tiles from different boxes during installation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#product3">
+                                How much overage should I order?
+                            </button>
+                        </h3>
+                        <div id="product3" class="accordion-collapse collapse" data-bs-parent="#productsAccordion">
+                            <div class="accordion-body">
+                                <p><strong>We recommend ordering 15-20% extra for:</strong></p>
+                                <ul>
+                                    <li><strong>Cutting Waste:</strong> 5-10% for cuts and trims</li>
+                                    <li><strong>Installation Mistakes:</strong> 5% for breakage during installation</li>
+                                    <li><strong>Future Repairs:</strong> 5% for matching future repairs</li>
+                                    <li><strong>Color Matching:</strong> Helps blend natural variations</li>
+                                </ul>
+                                <div class="alert alert-warning">
+                                    <strong>Example:</strong> For 100 sq ft area, order 115-120 sq ft
+                                </div>
+                                <p class="mb-0">Use our online calculator on product pages for precise calculations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ordering Section -->
+            <section id="ordering" class="mb-5">
+                <h2 class="h3 mb-4 border-bottom pb-2">🛒 Ordering Process</h2>
+                
+                <div class="accordion" id="orderingAccordion">
+                    <!-- Question 1 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ordering1">
+                                How do I place an order?
+                            </button>
+                        </h3>
+                        <div id="ordering1" class="accordion-collapse collapse show" data-bs-parent="#orderingAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Simple 4-step process:</strong></p>
+                                <ol>
+                                    <li><strong>Browse Products:</strong> Select your desired tiles</li>
+                                    <li><strong>Use Calculator:</strong> Determine quantity needed</li>
+                                    <li><strong>Add to Cart:</strong> Proceed to checkout</li>
+                                    <li><strong>Complete Purchase:</strong> Provide shipping and payment info</li>
+                                </ol>
+                                <p class="mb-0">Need help? Call us at <strong>1-800-ZELLIGE</strong> for personal assistance.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ordering2">
+                                Can I modify or cancel my order?
+                            </button>
+                        </h3>
+                        <div id="ordering2" class="accordion-collapse collapse" data-bs-parent="#orderingAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Order modifications are possible if:</strong></p>
+                                <ul>
+                                    <li><strong>Within 2 hours:</strong> Contact us immediately for quick changes</li>
+                                    <li><strong>Before shipping:</strong> We can modify unshipped orders</li>
+                                    <li><strong>Custom orders:</strong> Cannot be modified once production starts</li>
+                                </ul>
+                                <div class="alert alert-info">
+                                    <strong>Contact us immediately</strong> if you need to modify your order. The sooner you contact us, the better chance we have to help.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ordering3">
+                                Do you offer trade discounts?
+                            </button>
+                        </h3>
+                        <div id="ordering3" class="accordion-collapse collapse" data-bs-parent="#orderingAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Yes! We offer trade pricing for:</strong></p>
+                                <ul>
+                                    <li>Contractors & Builders</li>
+                                    <li>Architects & Designers</li>
+                                    <li>Tile Installers</li>
+                                    <li>Property Developers</li>
+                                </ul>
+                                <p><strong>Trade benefits include:</strong></p>
+                                <ul>
+                                    <li>Competitive trade pricing</li>
+                                    <li>Extended payment terms</li>
+                                    <li>Dedicated account manager</li>
+                                    <li>Sample program</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Shipping Section -->
+            <section id="shipping" class="mb-5">
+                <h2 class="h3 mb-4 border-bottom pb-2">🚚 Shipping & Delivery</h2>
+                
+                <div class="accordion" id="shippingAccordion">
+                    <!-- Question 1 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#shipping1">
+                                How long does shipping take?
+                            </button>
+                        </h3>
+                        <div id="shipping1" class="accordion-collapse collapse show" data-bs-parent="#shippingAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Shipping times vary by product type:</strong></p>
+                                <ul>
+                                    <li><strong>In-stock items:</strong> 2-3 business days processing + transit time</li>
+                                    <li><strong>Made-to-order:</strong> 4-6 weeks production + shipping</li>
+                                    <li><strong>Samples:</strong> 2 business days processing</li>
+                                </ul>
+                                <p class="mb-0">You'll receive tracking information once your order ships.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#shipping2">
+                                Do you ship internationally?
+                            </button>
+                        </h3>
+                        <div id="shipping2" class="accordion-collapse collapse" data-bs-parent="#shippingAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Currently, we ship to:</strong></p>
+                                <ul>
+                                    <li>All 50 US states</li>
+                                    <li>Canada</li>
+                                    <li>Mexico</li>
+                                </ul>
+                                <p><strong>International shipping considerations:</strong></p>
+                                <ul>
+                                    <li>Additional shipping costs apply</li>
+                                    <li>Customs and import duties are customer's responsibility</li>
+                                    <li>Longer transit times</li>
+                                    <li>Special packaging may be required</li>
+                                </ul>
+                                <p class="mb-0">Contact us for international shipping quotes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weather Section -->
+            <section id="weather" class="mb-5">
+                <h2 class="h3 mb-4 border-bottom pb-2">🌤️ Weather Information</h2>
+                
+                <div class="alert alert-warning">
+                    <h5 class="alert-heading">Shipping may change according to weather conditions</h5>
+                    <p class="mb-0"><em>Shipping may change according to weather conditions</em></p>
+                </div>
+                
+                <div class="accordion" id="weatherAccordion">
+                    <!-- Question 1 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#weather1">
+                                How does weather affect shipping?
+                            </button>
+                        </h3>
+                        <div id="weather1" class="accordion-collapse collapse show" data-bs-parent="#weatherAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Weather can affect shipping in several ways:</strong></p>
+                                <ul>
+                                    <li><strong>Extreme Temperatures:</strong> We may delay shipping to protect product integrity</li>
+                                    <li><strong>Winter Conditions:</strong> Snow and ice can cause transportation delays</li>
+                                    <li><strong>Summer Heat:</strong> High temperatures may require special handling</li>
+                                    <li><strong>Natural Disasters:</strong> Storms or floods may temporarily suspend service</li>
+                                </ul>
+                                <div class="alert alert-info">
+                                    <strong>Our Priority:</strong> We always prioritize product quality and safety over delivery speed during adverse weather.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#weather2">
+                                What happens if weather delays my delivery?
+                            </button>
+                        </h3>
+                        <div id="weather2" class="accordion-collapse collapse" data-bs-parent="#weatherAccordion">
+                            <div class="accordion-body">
+                                <p><strong>In case of weather delays, we will:</strong></p>
+                                <ul>
+                                    <li>Notify you immediately about the delay</li>
+                                    <li>Provide updated delivery estimates</li>
+                                    <li>Offer storage solutions if needed</li>
+                                    <li>Coordinate safe rescheduling</li>
+                                    <li>Protect your products in our warehouse</li>
+                                </ul>
+                                <p class="mb-0">Your products will be held safely until conditions improve for transport.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#weather3">
+                                Can I request weather-hold on my shipment?
+                            </button>
+                        </h3>
+                        <div id="weather3" class="accordion-collapse collapse" data-bs-parent="#weatherAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Yes, you can request to delay shipping due to weather concerns:</strong></p>
+                                <ul>
+                                    <li>Contact us before your order ships</li>
+                                    <li>Explain your weather-related concerns</li>
+                                    <li>We'll hold your order at no extra charge</li>
+                                    <li>Ship when weather conditions improve</li>
+                                </ul>
+                                <div class="alert alert-success">
+                                    <strong>Proactive Planning:</strong> We recommend checking local weather forecasts before scheduling deliveries, especially for large projects.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Installation Section -->
+            <section id="installation" class="mb-5">
+                <h2 class="h3 mb-4 border-bottom pb-2">🔨 Installation</h2>
+                
+                <div class="accordion" id="installationAccordion">
+                    <!-- Question 1 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#install1">
+                                Do I need a professional installer?
+                            </button>
+                        </h3>
+                        <div id="install1" class="accordion-collapse collapse show" data-bs-parent="#installationAccordion">
+                            <div class="accordion-body">
+                                <p><strong>We strongly recommend professional installation because:</strong></p>
+                                <ul>
+                                    <li>Cement tiles require special handling and expertise</li>
+                                    <li>Proper installation ensures longevity and beauty</li>
+                                    <li>Warranty may require professional installation</li>
+                                    <li>Complex patterns need experienced installers</li>
+                                </ul>
+                                <p class="mb-0">We can provide referrals to experienced installers in your area.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#install2">
+                                How should I store tiles before installation?
+                            </button>
+                        </h3>
+                        <div id="install2" class="accordion-collapse collapse" data-bs-parent="#installationAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Proper storage is crucial:</strong></p>
+                                <ul>
+                                    <li><strong>Keep dry:</strong> Store in a covered, dry area</li>
+                                    <li><strong>Flat position:</strong> Store boxes flat, not on their sides</li>
+                                    <li><strong>Temperature control:</strong> Avoid extreme temperatures</li>
+                                    <li><strong>Off the ground:</strong> Use pallets or wood blocks</li>
+                                    <li><strong>Protect from weather:</strong> Keep away from rain and direct sun</li>
+                                </ul>
+                                <div class="alert alert-warning">
+                                    <strong>Weather Advisory:</strong> Do not store tiles in freezing conditions or direct sunlight for extended periods.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Returns Section -->
+            <section id="returns" class="mb-5">
+                <h2 class="h3 mb-4 border-bottom pb-2">🔄 Returns & Warranty</h2>
+                
+                <div class="accordion" id="returnsAccordion">
+                    <!-- Question 1 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#returns1">
+                                What is your return policy?
+                            </button>
+                        </h3>
+                        <div id="returns1" class="accordion-collapse collapse show" data-bs-parent="#returnsAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Our return policy:</strong></p>
+                                <ul>
+                                    <li><strong>Unopened boxes:</strong> 30-day return window</li>
+                                    <li><strong>Restocking fee:</strong> 20% for returns</li>
+                                    <li><strong>Return shipping:</strong> Customer's responsibility</li>
+                                    <li><strong>Custom orders:</strong> Non-returnable</li>
+                                    <li><strong>Opened boxes:</strong> Not returnable</li>
+                                </ul>
+                                <p class="mb-0">Contact us for return authorization before shipping anything back.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#returns2">
+                                What if I receive damaged tiles?
+                            </button>
+                        </h3>
+                        <div id="returns2" class="accordion-collapse collapse" data-bs-parent="#returnsAccordion">
+                            <div class="accordion-body">
+                                <p><strong>For damaged tiles:</strong></p>
+                                <ol>
+                                    <li><strong>Inspect immediately:</strong> Check all tiles upon delivery</li>
+                                    <li><strong>Document damage:</strong> Take photos of damaged tiles and packaging</li>
+                                    <li><strong>Contact us within 48 hours:</strong> Email photos to claims@zelligestore.com</li>
+                                    <li><strong>Do not install:</strong> Keep damaged tiles separate</li>
+                                </ol>
+                                <div class="alert alert-info">
+                                    <strong>Note:</strong> Minor chips on edges (less than 1/4 inch) are considered normal and typically hidden by grout.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Still Have Questions -->
+            <div class="card bg-light">
+                <div class="card-body text-center py-5">
+                    <h3 class="mb-3">Still have questions?</h3>
+                    <p class="mb-4">We're here to help! Contact our customer service team.</p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <a href="mailto:support@zelligestore.com" class="btn btn-primary">
+                            <i class="fas fa-envelope"></i> Email Support
+                        </a>
+                        <a href="tel:1-800-ZELLIGE" class="btn btn-outline-primary">
+                            <i class="fas fa-phone"></i> Call Us
+                        </a>
+                        <a href="#" class="btn btn-outline-primary">
+                            <i class="fas fa-comments"></i> Live Chat
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.accordion-button:not(.collapsed) {
+    background-color: #e7f1ff;
+    color: #0c63e4;
+}
+.faq-category {
+    scroll-margin-top: 100px;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // FAQ Search functionality
+    const faqSearch = document.getElementById('faqSearch');
+    const faqCategory = document.getElementById('faqCategory');
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    
+    function filterFAQs() {
+        const searchTerm = faqSearch.value.toLowerCase();
+        const selectedCategory = faqCategory.value;
+        
+        accordionItems.forEach(item => {
+            const question = item.querySelector('.accordion-button').textContent.toLowerCase();
+            const category = item.closest('section').id;
+            
+            const matchesSearch = question.includes(searchTerm);
+            const matchesCategory = selectedCategory === 'all' || selectedCategory === category;
+            
+            if (matchesSearch && matchesCategory) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+    
+    faqSearch.addEventListener('input', filterFAQs);
+    faqCategory.addEventListener('change', filterFAQs);
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
