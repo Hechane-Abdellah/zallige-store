@@ -1,17 +1,16 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Home - Zellige Store{% endblock %}
+{% block title %}Home - Zia Tile{% endblock %}
 
 {% block content %}
 
-
 <div class="container">
-    <!-- Featured Products -->
+    <!-- SECTION PRODUITS EN VEDETTE -->
     <section class="mb-5">
         <div class="row">
             <div class="col-12 text-center mb-5">
-                <h2 class="display-5 fw-bold">Featured Products</h2>
+                <h2 class="section-title">Featured Products</h2>
                 <p class="text-muted">Our most popular and beautiful designs</p>
             </div>
         </div>
@@ -32,7 +31,7 @@
                         <div class="mt-auto">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <span class="h5 text-primary mb-0">${{ product.price_per_ft }}/ft²</span>
-                                <span class="badge bg-info">{{ product.shape|title }}</span>
+                                <span class="badge bg-secondary">{{ product.shape|title }}</span>
                             </div>
                             <a href="{% url 'product_detail' product.slug %}" class="btn btn-primary w-100">
                                 View Details
@@ -57,11 +56,11 @@
         </div>
     </section>
 
-    <!-- New Arrivals -->
+    <!-- SECTION NOUVEAUX PRODUITS -->
     <section class="mb-5">
         <div class="row">
             <div class="col-12 text-center mb-5">
-                <h2 class="display-5 fw-bold">New Arrivals</h2>
+                <h2 class="section-title">New Arrivals</h2>
                 <p class="text-muted">Check out our latest additions</p>
             </div>
         </div>
@@ -72,7 +71,7 @@
                 <div class="card product-card h-100 shadow-sm">
                     <div class="position-relative">
                         <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
-                        <span class="position-absolute top-0 start-0 badge bg-success m-2">New</span>
+                        <span class="position-absolute top-0 start-0 badge bg-dark m-2">New</span>
                     </div>
                     <div class="card-body d-flex flex-column">
                         <h6 class="card-title">{{ product.name }}</h6>
@@ -93,11 +92,11 @@
         </div>
     </section>
 
-    <!-- Categories Section -->
+    <!-- SECTION CATÉGORIES -->
     <section class="mb-5">
         <div class="row">
             <div class="col-12 text-center mb-5">
-                <h2 class="display-5 fw-bold">Our Tile Collections</h2>
+                <h2 class="section-title">Our Tile Collections</h2>
                 <p class="text-muted lead">Browse our categories of handmade Moroccan tiles</p>
             </div>
         </div>
@@ -109,7 +108,7 @@
                     <div class="card category-card h-100 shadow-hover border-0">
                         <div class="card-body text-center p-5">
                             <div class="category-icon mb-4">
-                                <div class="icon-wrapper bg-primary rounded-circle mx-auto d-flex align-items-center justify-content-center">
+                                <div class="icon-wrapper bg-dark rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
                                     <i class="fas fa-tile fa-2x text-white"></i>
                                 </div>
                             </div>
@@ -137,7 +136,7 @@
             {% endfor %}
         </div>
 
-        <!-- Show message if no categories have products -->
+        <!-- Message si aucune catégorie n'a de produits -->
         {% if categories and not categories_with_products %}
         <div class="col-12 text-center">
             <div class="alert alert-warning py-4">
@@ -148,7 +147,7 @@
         </div>
         {% endif %}
 
-        <!-- View All Products CTA -->
+        <!-- CTA pour voir tous les produits -->
         {% if categories_with_products %}
         <div class="text-center mt-4">
             <a href="{% url 'product_list' %}" class="btn btn-outline-primary btn-lg">
@@ -159,39 +158,39 @@
         {% endif %}
     </section>
 
-    <!-- Why Choose Us Section -->
+    <!-- SECTION POURQUOI NOUS CHOISIR -->
     <section class="mb-5">
         <div class="row">
             <div class="col-12 text-center mb-5">
-                <h2 class="display-5 fw-bold">Why Choose Zellige Store?</h2>
+                <h2 class="section-title">Why Choose Zia Tile?</h2>
             </div>
         </div>
         
         <div class="row">
             <div class="col-md-3 text-center mb-4">
                 <div class="feature-card p-4 h-100">
-                    <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                    <i class="fas fa-check-circle fa-3x text-dark mb-3"></i>
                     <h5>Premium Quality</h5>
                     <p class="text-muted">Handcrafted tiles with superior materials and traditional techniques</p>
                 </div>
             </div>
             <div class="col-md-3 text-center mb-4">
                 <div class="feature-card p-4 h-100">
-                    <i class="fas fa-truck-fast fa-3x text-primary mb-3"></i>
+                    <i class="fas fa-truck-fast fa-3x text-dark mb-3"></i>
                     <h5>Fast Shipping</h5>
                     <p class="text-muted">Quick nationwide delivery with careful packaging</p>
                 </div>
             </div>
             <div class="col-md-3 text-center mb-4">
                 <div class="feature-card p-4 h-100">
-                    <i class="fas fa-headset fa-3x text-info mb-3"></i>
+                    <i class="fas fa-headset fa-3x text-dark mb-3"></i>
                     <h5>Expert Support</h5>
                     <p class="text-muted">Professional guidance for your tile selection and installation</p>
                 </div>
             </div>
             <div class="col-md-3 text-center mb-4">
                 <div class="feature-card p-4 h-100">
-                    <i class="fas fa-shield-alt fa-3x text-warning mb-3"></i>
+                    <i class="fas fa-shield-alt fa-3x text-dark mb-3"></i>
                     <h5>Quality Guarantee</h5>
                     <p class="text-muted">Comprehensive warranty on all our products</p>
                 </div>
@@ -199,28 +198,109 @@
         </div>
     </section>
 
-    <!-- Newsletter Section -->
-    <section class="bg-light py-5 rounded mb-5">
-        <div class="row justify-content-center">
-            <div class="col-md-8 text-center">
-                <h3 class="mb-3">Stay Updated</h3>
-                <p class="text-muted mb-4">Subscribe to our newsletter for new products and exclusive offers</p>
-                <form class="row g-2 justify-content-center">
-                    <div class="col-md-6">
-                        <input type="email" class="form-control form-control-lg" placeholder="Enter your email">
+    <!-- SECTION NEWSLETTER -->
+    <section class="newsletter-form mb-5">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h3>Subscribe to Our Newsletter</h3>
+                <p class="text-light">Get updates on new products, exclusive offers, and inspiration for your next project.</p>
+            </div>
+            <div class="col-md-6">
+                <form>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Your email address">
+                        <button class="btn" type="submit">Subscribe</button>
                     </div>
-                    <div class="col-md-2">
-                        <button type="submit" class="btn btn-primary btn-lg w-100">Subscribe</button>
-                    </div>
+                    <small class="text-light">We respect your privacy. Unsubscribe at any time.</small>
                 </form>
             </div>
         </div>
     </section>
 </div>
 
+<!-- STYLES CSS -->
 <style>
 .hero-section {
-    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+    margin-bottom: 50px;
+}
+
+.hero-slide {
+    height: 100vh;
+    min-height: 600px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero-slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, 0.4) 0%,
+        rgba(0, 0, 0, 0.2) 50%,
+        rgba(0, 0, 0, 0.4) 100%
+    );
+    z-index: 1;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-section h1 {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.hero-section .lead {
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    max-width: 600px;
+}
+
+.hero-section .btn {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.hero-section .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.section-title {
+    position: relative;
+    margin-bottom: 40px;
+    text-align: center;
+    color: #111111;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 3px;
+    background-color: #000000;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .product-card {
@@ -262,5 +342,87 @@
 .category-card:hover .category-icon {
     transform: scale(1.1);
 }
+
+.newsletter-form {
+    background: linear-gradient(135deg, #111111 0%, #000000 100%);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    color: white;
+}
+
+.newsletter-form h3 {
+    color: white;
+}
+
+.newsletter-form .form-control {
+    border-radius: 30px;
+    padding: 12px 20px;
+    border: none;
+}
+
+.newsletter-form .btn {
+    border-radius: 30px;
+    padding: 12px 30px;
+    background-color: #FFFFFF;
+    border-color: #FFFFFF;
+    color: #000000;
+    font-weight: 600;
+}
+
+.newsletter-form .btn:hover {
+    background-color: #666666;
+    border-color: #666666;
+    color: white;
+}
+
+/* Ajustements responsives */
+@media (max-width: 768px) {
+    .hero-section {
+        height: 70vh;
+        min-height: 500px;
+    }
+    
+    .hero-slide {
+        height: 70vh;
+        min-height: 500px;
+    }
+    
+    .newsletter-form {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section {
+        height: 60vh;
+        min-height: 400px;
+    }
+    
+    .hero-slide {
+        height: 60vh;
+        min-height: 400px;
+    }
+    
+    .hero-section .container {
+        text-align: center;
+    }
+}
 </style>
+
+<!-- SCRIPT JAVASCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mettre en pause le carrousel au survol
+    const heroCarousel = document.getElementById('heroCarousel');
+    
+    heroCarousel.addEventListener('mouseenter', function() {
+        this.setAttribute('data-bs-interval', 'false');
+    });
+    
+    heroCarousel.addEventListener('mouseleave', function() {
+        this.setAttribute('data-bs-interval', '5000');
+    });
+});
+</script>
 {% endblock %}
